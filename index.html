@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bouba.cz | Digitální svatyně Tengriho a Umay</title>
+    
+    <!-- Import elegantních fontů pro prastarý a čistý vzhled -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Nunito:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ZÁKLADNÍ PROMĚNNÉ --- */
+        :root {
+            --bouba-teal-dark: #0f4c5c;
+            --bouba-teal-mid: #1d7874;
+            --bouba-teal-light: #679289;
+            --steppe-green: #386641;
+            --sky-blue: #0077b6;
+            --yurt-bg: #fdfbf7;
+            --yurt-border: #134e4a;
+            --text-main: #1f2937;
+            --text-gold: #d4af37;
+        }
+
+        /* --- RESET A ZÁKLAD --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-main);
+            /* Přechod nebe do stepi */
+            background: linear-gradient(180deg, var(--sky-blue) 0%, var(--bouba-teal-light) 40%, var(--steppe-green) 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1rem;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* --- STYLIZACE JURTY (HLAVNÍ KONTEJNER) --- */
+        .yurt-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-top: 40px;
+        }
+
+        /* Střešní kruh jurty (Tono) */
+        .yurt-tono {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 40px;
+            background: var(--yurt-bg);
+            border: 8px solid var(--yurt-border);
+            border-radius: 50%;
+            box-shadow: inset 0 5px 15px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.3);
+            z-index: 2;
+        }
+
+        /* Konstrukce vnitřku Tono (křížení) */
+        .yurt-tono::before, .yurt-tono::after {
+            content: '';
+            position: absolute;
+            background: var(--yurt-border);
+            opacity: 0.5;
+        }
+        .yurt-tono::before {
+            top: 50%; left: 0; right: 0; height: 4px; transform: translateY(-50%);
+        }
+        .yurt-tono::after {
+            left: 50%; top: 0; bottom: 0; width: 4px; transform: translateX(-50%);
+        }
+
+        /* Samotná jurta */
+        .yurt {
+            background-color: var(--yurt-bg);
+            border-radius: 50% 50% 15px 15px / 25% 25% 15px 15px; /* Tvar kupole/stanu */
+            border: 6px solid var(--yurt-border);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4), inset 0 0 50px rgba(29, 120, 116, 0.05);
+            padding: 5rem 3rem 4rem 3rem;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Ozdobný pás na jurtě (tradiční vzor) */
+        .yurt::before {
+            content: '';
+            position: absolute;
+            top: 30%;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background: repeating-linear-gradient(
+                45deg,
+                var(--bouba-teal-mid),
+                var(--bouba-teal-mid) 10px,
+                var(--bouba-teal-light) 10px,
+                var(--bouba-teal-light) 20px
+            );
+            opacity: 0.3;
+        }
+
+        /* --- TYPOGRAFIE A OBSAH --- */
+        h1 {
+            font-family: 'Cinzel', serif;
+            color: var(--bouba-teal-dark);
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: 2px;
+        }
+
+        h2 {
+            font-family: 'Cinzel', serif;
+            color: var(--bouba-teal-mid);
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+        }
+
+        .prayer {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: var(--text-main);
+            margin: 0 auto;
+            max-width: 600px;
+        }
+
+        .prayer p {
+            margin-bottom: 2.5rem;
+        }
+
+        .prayer p:last-child {
+            margin-bottom: 0;
+            font-weight: 600;
+            font-size: 1.25rem;
+            color: var(--bouba-teal-dark);
+            font-family: 'Cinzel', serif;
+        }
+
+        .divider {
+            width: 50px;
+            height: 3px;
+            background-color: var(--bouba-teal-light);
+            margin: 2rem auto;
+            border-radius: 2px;
+        }
+
+        /* --- COOKIES LIŠTA (EU LEGISLATIVA) --- */
+        .cookie-banner {
+            position: fixed;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            background-color: #ffffff;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+            padding: 1.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 1000;
+            transition: bottom 0.5s ease-in-out;
+            border-top: 4px solid var(--bouba-teal-mid);
+        }
+
+        .cookie-banner.show {
+            bottom: 0;
+        }
+
+        .cookie-content {
+            text-align: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            max-width: 800px;
+        }
+
+        .cookie-content strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--bouba-teal-dark);
+            font-size: 1.1rem;
+        }
+
+        .cookie-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .cookie-btn {
+            background: none;
+            border: 2px solid var(--bouba-teal-mid);
+            padding: 0.6rem 1.5rem;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .cookie-btn.accept {
+            background-color: var(--bouba-teal-mid);
+            color: white;
+        }
+
+        .cookie-btn.accept:hover {
+            background-color: var(--bouba-teal-dark);
+            border-color: var(--bouba-teal-dark);
+        }
+
+        .cookie-btn.reject {
+            background-color: transparent;
+            color: var(--bouba-teal-mid);
+        }
+
+        .cookie-btn.reject:hover {
+            background-color: var(--yurt-bg);
+        }
+
+        /* --- RESPONZIVITA PRO MOBILY --- */
+        @media (max-width: 768px) {
+            .yurt {
+                padding: 4rem 1.5rem 3rem 1.5rem;
+                border-radius: 40% 40% 15px 15px / 15% 15% 15px 15px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            h2 {
+                font-size: 1rem;
+            }
+            .prayer {
+                font-size: 1.05rem;
+            }
+            .cookie-banner {
+                padding: 1.5rem 1rem;
+            }
+            .cookie-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            .cookie-btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="yurt-wrapper">
+        <!-- Architektonický prvek střechy jurty -->
+        <div class="yurt-tono"></div>
+        
+        <!-- Hlavní prostor jurty -->
+        <div class="yurt">
+            <h1>Bouba.cz</h1>
+            <h2>Digitální svatyně</h2>
+            
+            <div class="prayer">
+                <p>
+                    Ctihodný věčně nebeský Otče Tengri,<br>
+                    děkuji Ti za udělení vzácného daru kterým je život.<br>
+                    Vzývám Tě jako Toho kdo je nekonečně milující a velice spravedlivý.<br>
+                    Ty jsi Ten kdo je Vesmír samotný.<br>
+                    Ty jsi Ten kdo je všude kolem mě.
+                </p>
+
+                <div class="divider"></div>
+
+                <p>
+                    Velebná Svatá manželko Tengriho Umay,<br>
+                    děkuji Ti za Tvou mateřskou lásku a za to že mohu žít tento krásný život.<br>
+                    Vzývám Tě jako Matku veškeré přírody.<br>
+                    Ty jsi Ta kdo je přítomna v každém nádechu i výdechu který mě udržuje živého.<br>
+                    Ty jsi Ta kdo chrání nejmladší bytosti kterými jsou děti a mláďata.
+                </p>
+
+                <div class="divider"></div>
+
+                <p>
+                    Chválá Vám oběma jenž jste Božský základ všeho.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookies lišta -->
+    <div id="cookieBanner" class="cookie-banner">
+        <div class="cookie-content">
+            <strong>Ochrana soukromí a Cookies</strong>
+            Aby tato digitální svatyně fungovala správně a poskytovala Vám klidné prostředí, používáme soubory cookies. Vaše soukromí ctíme v souladu s platnou legislativou. Můžete přijmout vše, nebo si vybrat pouze nezbytné funkce.
+        </div>
+        <div class="cookie-buttons">
+            <button id="acceptCookies" class="cookie-btn accept">Přijmout vše</button>
+            <button id="rejectCookies" class="cookie-btn reject">Pouze nezbytné</button>
+        </div>
+    </div>
+
+    <!-- Javascript pro logiku cookies -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const cookieBanner = document.getElementById('cookieBanner');
+            const acceptBtn = document.getElementById('acceptCookies');
+            const rejectBtn = document.getElementById('rejectCookies');
+
+            // Zjištění, zda uživatel již dříve zvolil nastavení cookies
+            const cookieConsent = localStorage.getItem('bouba_cookie_consent');
+
+            if (!cookieConsent) {
+                // Pokud ne, zobrazíme lištu s malým zpožděním pro plynulý efekt
+                setTimeout(() => {
+                    cookieBanner.classList.add('show');
+                }, 1000);
+            }
+
+            // Funkce pro uložení volby a skrytí lišty
+            function setConsent(level) {
+                localStorage.setItem('bouba_cookie_consent', level);
+                cookieBanner.classList.remove('show');
+            }
+
+            // Přidání naslouchačů na tlačítka
+            acceptBtn.addEventListener('click', function() {
+                setConsent('all');
+                // Zde by případně proběhla inicializace analytických skriptů
+            });
+
+            rejectBtn.addEventListener('click', function() {
+                setConsent('essential');
+                // Zde se zajistí, že se nespustí žádné sledovací kódy
+            });
+        });
+    </script>
+</body>
+</html>
